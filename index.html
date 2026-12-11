@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metadata Generator by Hakim — Gemini AI</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="7" fill="url(#brandGrad)" />
+            <path d="M7 15.5L10.5 8.5L14 15.5M8.2 13.3H12.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17" cy="9" r="1.6" fill="#fff" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#06B6D4" />
+                <stop offset="0.5" stop-color="#6366F1" />
+                <stop offset="1" stop-color="#A855F7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span class="brand-main">METADATA GENERATOR</span>
+          <span class="brand-accent">BY HAKIM</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="modelBadge" title="Active Gemini Model">
+          <span class="model-dot"></span>
+          <span id="modelBadgeText">gemini-3.5-flash-lite</span>
+        </div>
+
+        <button class="pill-btn" id="openTutorialBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          Tutorial
+        </button>
+
+        <button class="pill-btn pill-gemini" id="geminiStatusBtn" type="button">
+          <span class="status-dot" id="geminiStatusDot"></span>
+          <span id="geminiStatusText">Google Gemini OFF</span>
+        </button>
+
+        <button class="pill-btn pill-export" id="headerExportBtn" type="button" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Export CSV
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="themeIconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <!-- API Keys Card -->
+        <div class="side-card api-card">
+          <div class="api-card-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+            </svg>
+            <span>API Keys <small id="sidebarKeyCount" class="key-count-badge">0</small></span>
+          </div>
+          <button class="configure-btn" id="openApiModalBtn" type="button">Configure</button>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="metadata" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+              <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+            </svg>
+            <span>METADATA</span>
+          </button>
+          <button class="mode-tab" data-mode="prompt" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>IMAGE TO PROMPT</span>
+          </button>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="side-card settings-card">
+          <div class="settings-header">
+            <div class="settings-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="1" y1="14" x2="7" y2="14" />
+                <line x1="9" y1="8" x2="15" y2="8" />
+                <line x1="17" y1="16" x2="23" y2="16" />
+              </svg>
+              <span>Settings</span>
+            </div>
+            <label class="switch-wrap">
+              <input type="checkbox" id="settingsToggle" checked />
+              <span class="switch-slider"></span>
+              <span class="switch-label" id="settingsToggleLabel">ON</span>
+            </label>
+          </div>
+
+          <div class="settings-body" id="settingsBody">
+            <!-- Title Words -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span class="slider-name">Title Words</span>
+                <span class="range-badge" id="titleRangeBadge">5 - 20</span>
+              </div>
+              <div class="dual-sliders">
+                <div class="mini-slider">
+                  <span>MIN</span>
+                  <input type="range" id="titleMin" min="3" max="15" value="5" />
+                </div>
+                <div class="mini-slider">
+                  <span>MAX</span>
+                  <input type="range" id="titleMax" min="8" max="30" value="20" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Keywords -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span class="slider-name">Keywords</span>
+                <span class="range-badge" id="keywordsRangeBadge">15 - 49</span>
+              </div>
+              <div class="dual-sliders">
+                <div class="mini-slider">
+                  <span>MIN</span>
+                  <input type="range" id="kwMin" min="5" max="35" value="15" />
+                </div>
+                <div class="mini-slider">
+                  <span>MAX</span>
+                  <input type="range" id="kwMax" min="15" max="49" value="49" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <span class="slider-name">Description</span>
+                <span class="range-badge" id="descRangeBadge">50 - 200</span>
+              </div>
+              <div class="dual-sliders">
+                <div class="mini-slider">
+                  <span>MIN</span>
+                  <input type="range" id="descMin" min="30" max="150" value="50" />
+                </div>
+                <div class="mini-slider">
+                  <span>MAX</span>
+                  <input type="range" id="descMax" min="80" max="200" value="200" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Prompt Override -->
+            <div class="prompt-override-group">
+              <div class="slider-label-row">
+                <span class="slider-name">Custom Prompt Override</span>
+                <span class="optional-tag">Optional</span>
+              </div>
+              <textarea id="customPrompt" rows="2" placeholder="e.g. Focus on commercial minimalism..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyword Mode Checkboxes -->
+        <div class="side-card checkbox-card">
+          <label class="checkbox-item">
+            <input type="checkbox" id="relevantKwCheck" checked />
+            <span>Relevant Keywords</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="relatedKwCheck" checked />
+            <span>Related Keywords</span>
+          </label>
+        </div>
+
+        <!-- Transparent Background Toggle -->
+        <div class="side-card transparent-card">
+          <div class="transparent-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+            <span>Transparent Background</span>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="transparentToggle" />
+            <span class="switch-slider"></span>
+            <span class="switch-label" id="transparentToggleLabel">OFF</span>
+          </label>
+        </div>
+
+        <!-- Silhouette Toggle -->
+        <div class="side-card transparent-card">
+          <div class="transparent-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="#3b82f6" />
+            </svg>
+            <span>Silhouette</span>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="silhouetteToggle" />
+            <span class="switch-slider"></span>
+            <span class="switch-label" id="silhouetteToggleLabel">OFF</span>
+          </label>
+        </div>
+
+        <!-- Single-Word Keywords Toggle -->
+        <div class="side-card transparent-card">
+          <div class="transparent-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+              <path d="M4 17l4-10 4 10" />
+              <path d="M5.5 13.5h5" />
+              <polyline points="14 15 17 18 22 12" />
+            </svg>
+            <span>Single-Word Keywords</span>
+          </div>
+          <label class="switch-wrap">
+            <input type="checkbox" id="singleWordToggle" />
+            <span class="switch-slider"></span>
+            <span class="switch-label" id="singleWordToggleLabel">OFF</span>
+          </label>
+        </div>
+
+        <!-- Help & Tutorial Footer -->
+        <button class="sidebar-help-btn" id="sidebarHelpBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>HELP &amp; TUTORIAL</span>
+        </button>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-panel">
+        <!-- Platforms Selector -->
+        <section class="platforms-section">
+          <div class="section-overline">PLATFORMS</div>
+          <div class="platforms-row" id="platformsRow">
+            <button class="platform-pill" data-platform="General" type="button">
+              <span class="plat-icon">◎</span> General
+            </button>
+            <button class="platform-pill active" data-platform="AdobeStock" type="button">
+              <span class="plat-badge adobe">St</span> AdobeStock
+            </button>
+            <button class="platform-pill" data-platform="Freepik" type="button">
+              <span class="plat-icon">♛</span> Magnific (Freepik)
+            </button>
+            <button class="platform-pill" data-platform="Shutterstock" type="button">
+              <span class="plat-icon">📷</span> Shutterstock
+            </button>
+            <button class="platform-pill" data-platform="Vecteezy" type="button">
+              <span class="plat-icon">◈</span> Vecteezy
+            </button>
+            <button class="platform-pill" data-platform="Depositphotos" type="button">
+              <span class="plat-icon">◇</span> Depositphotos
+            </button>
+            <button class="platform-pill" data-platform="123RF" type="button">
+              <span class="plat-icon">❖</span> 123RF
+            </button>
+            <button class="platform-pill" data-platform="Dreamstime" type="button">
+              <span class="plat-icon">◯</span> Dreamstime
+            </button>
+            <button class="platform-pill" data-platform="iStock" type="button">
+              <span class="plat-icon">▣</span> iStock
+            </button>
+          </div>
+        </section>
+
+        <!-- Dropzone Card -->
+        <section class="upload-card">
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h2>Drop your images here or browse files</h2>
+            <p class="dropzone-sub">JPG, PNG, WEBP, SVG vectors supported — batch 100+ files with multi-key rotation</p>
+            <p class="dropzone-formats">JPG • JPEG • PNG • WEBP • SVG • EPS/AI (with preview)</p>
+            <input type="file" id="fileInput" multiple accept="image/*,.svg,.svgz,.eps,.ai,.tif,.tiff" hidden />
+            <button class="browse-btn" id="browseFilesBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              Browse Files
+            </button>
+          </div>
+
+          <!-- Asset Type Switcher -->
+          <div class="asset-types">
+            <button class="asset-type-btn active" data-type="Images" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Images
+            </button>
+            <button class="asset-type-btn" data-type="Vectors" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              Vectors
+            </button>
+            <button class="asset-type-btn" data-type="Videos" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M10 4v4" />
+                <path d="M2 8h20" />
+                <path d="M6 4v16" />
+              </svg>
+              Videos
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Action Button -->
+        <div class="process-cta-wrap">
+          <button class="process-btn" id="processBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span id="processBtnText">Process Metadata</span>
+          </button>
+          <div class="progress-bar-wrap hidden" id="progressBarWrap">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section">
+          <!-- Empty State -->
+          <div class="empty-state-card" id="emptyState">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <h3>No assets uploaded yet</h3>
+            <p>Upload your stock photos or vector artwork above, then click <strong>Process Metadata</strong> to automatically create platform-compliant metadata.</p>
+          </div>
+
+          <!-- Populated Results -->
+          <div class="results-populated hidden" id="resultsPopulated">
+            <div class="results-toolbar">
+              <div class="results-stats">
+                <span id="assetCountText">0 assets</span>
+                <span class="dot-sep">•</span>
+                <span id="doneCountText">0 completed</span>
+              </div>
+              <div class="results-actions">
+                <button class="toolbar-btn" id="clearAllBtn" type="button">Clear All</button>
+                <button class="toolbar-btn primary" id="downloadCsvBtn" type="button">
+                  Download Adobe Stock CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="assets-list" id="assetsList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Multi-API Key Modal -->
+  <div class="modal-backdrop hidden" id="apiModal">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+      <div class="modal-header">
+        <h3 id="apiModalTitle">Configure Google Gemini API Keys</h3>
+        <button class="modal-close" id="closeApiModalBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="geminiModelSelect">Gemini Model</label>
+        <div class="input-row">
+          <select id="geminiModelSelect">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommended — Latest &amp; Fast)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash (High Accuracy)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Flash Lite)</option>
+            <option value="custom">Custom Model ID...</option>
+          </select>
+        </div>
+        <input type="text" id="customModelInput" class="hidden" style="margin-top:8px" placeholder="Enter exact model ID, e.g. gemini-3.5-flash-lite" />
+
+        <div class="field-label-row" style="margin-top:14px">
+          <label class="field-label" for="apiKeyInput" style="margin:0">Add Gemini API Key(s)</label>
+          <span class="optional-tag">Auto-rotates on rate limit</span>
+        </div>
+        <div class="input-row">
+          <textarea id="apiKeyInput" rows="2" placeholder="Paste one or multiple API keys (one per line or comma-separated)..."></textarea>
+          <button class="browse-btn" id="addApiKeysBtn" type="button" style="white-space:nowrap;padding:0 16px">+ Add</button>
+        </div>
+        <p class="field-hint">
+          Stored locally in Chrome (`chrome.storage.local`). Multiple keys automatically rotate during batch processing.
+          Get keys from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>.
+        </p>
+
+        <div class="saved-keys-section">
+          <div class="field-label-row">
+            <span class="field-label" style="margin:0">Saved API Keys (<span id="savedKeysCount">0</span>)</span>
+            <button class="mini-btn danger" id="clearAllKeysBtn" type="button">Clear All</button>
+          </div>
+          <div class="saved-keys-list" id="savedKeysList"></div>
+        </div>
+
+        <div class="test-result hidden" id="apiTestResult"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="toolbar-btn" id="testAllKeysBtn" type="button">Test Keys</button>
+        <button class="browse-btn" id="saveApiKeyBtn" type="button">Save &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Tutorial Modal -->
+  <div class="modal-backdrop hidden" id="helpModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">Adobe Stock Metadata Guide</h3>
+        <button class="modal-close" id="closeHelpModalBtn" type="button">&times;</button>
+      </div>
+      <div class="modal-body tutorial-body">
+        <ol>
+          <li><strong>Add Multiple Gemini API Keys:</strong> Click <em>Configure</em>, paste one or more keys from Google AI Studio, and click <em>+ Add</em>. Keys rotate automatically if one hits a rate limit.</li>
+          <li><strong>Select Platform &amp; Vector/Image Mode:</strong> <em>AdobeStock</em> is selected by default (max 49 keywords, 200-char title/description). SVG vectors are automatically rasterized into crisp PNGs so Gemini Vision can analyze them accurately.</li>
+          <li><strong>Drop Files &amp; Process:</strong> Drag and drop JPG, PNG, WEBP, or SVG files, then click <em>Process Metadata</em>.</li>
+          <li><strong>Edit &amp; Export CSV:</strong> Fine-tune any title, category, or keyword chips inline, then click <em>Download Adobe Stock CSV</em>.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button class="browse-btn" id="closeHelpDoneBtn" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
